@@ -10,7 +10,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 public static class RTLSharedMaterial
 {
-    private static readonly Dictionary<string, Material> Materials = new Dictionary<string, Material>();
+    private static readonly Dictionary<(Material, string), Material> Materials = new Dictionary<(Material, string), Material>();
     private static readonly Dictionary<(LocalizedAssetDatabase, Locale, string, string, Type), AsyncOperationHandle> FontAssets =
         new Dictionary<(LocalizedAssetDatabase, Locale, string, string, Type), AsyncOperationHandle>();
     private static readonly HashSet<(LocalizedAssetDatabase, Locale, string, string, Type)> StartingAssets =
@@ -133,7 +133,7 @@ public static class RTLSharedMaterial
 
     public static Material Get(Material source, string key, Action<Material> apply)
     {
-        string id = source.GetInstanceID() + "|" + key;
+        var id = (source, key);
         if (Materials.TryGetValue(id, out Material shared) && shared != null)
             return shared;
         shared = new Material(source) { name = source.name + " " + key };

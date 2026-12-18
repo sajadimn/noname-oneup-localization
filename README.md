@@ -41,6 +41,10 @@ Use the existing `Fonts` table entries `MaterialShadow` and `MaterialNoShadow`. 
 
 No new dependencies or configuration assets. The original 1.0.0 font payload and its GUIDs are included unchanged; `Fonts~` is explicitly tracked despite the global `*~` ignore rule.
 
+### 1.0.3 Unity 6.7 compatibility
+
+Unity 6.7 removed `Object.GetInstanceID()`. Shared outline/shadow variants are now keyed by the source material itself and the variant key, so texts with the same material and colors still share one material. The Editor context-menu helpers use `FindAnyObjectByType`, which replaces the deprecated `FindObjectOfType`, and new RTL input fields turn wrapping off with `textWrappingMode` instead of the removed `enableWordWrapping`; both work on every supported Unity 6 version. No behavior or asset changes.
+
 ## Package validation and distribution
 
 Validation evidence and the review checklist are recorded in the GitHub pull request. Test code and agent instructions are kept outside this package.
