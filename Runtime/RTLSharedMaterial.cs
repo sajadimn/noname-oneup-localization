@@ -133,7 +133,11 @@ public static class RTLSharedMaterial
 
     public static Material Get(Material source, string key, Action<Material> apply)
     {
+#if UNITY_6000_5_OR_NEWER
+        string id = EntityId.ToULong(source.GetEntityId()) + "|" + key;
+#else
         string id = source.GetInstanceID() + "|" + key;
+#endif
         if (Materials.TryGetValue(id, out Material shared) && shared != null)
             return shared;
         shared = new Material(source) { name = source.name + " " + key };

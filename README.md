@@ -41,6 +41,10 @@ Use the existing `Fonts` table entries `MaterialShadow` and `MaterialNoShadow`. 
 
 No new dependencies or configuration assets. The original 1.0.0 font payload and its GUIDs are included unchanged; `Fonts~` is explicitly tracked despite the global `*~` ignore rule.
 
+### 1.0.3 Unity 6000.5+ compatibility
+
+`Object.GetInstanceID()` is an error from Unity 6000.5 on. The shared material cache key uses `GetEntityId()` there and keeps `GetInstanceID()` on older versions, so one package version works on both. The Editor input-field controls set `textWrappingMode = NoWrap` instead of the removed `enableWordWrapping = false` (same behavior; the API exists on both versions).
+
 ## Package validation and distribution
 
 Validation evidence and the review checklist are recorded in the GitHub pull request. Test code and agent instructions are kept outside this package.
