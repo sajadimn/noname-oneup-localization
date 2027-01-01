@@ -45,6 +45,22 @@ No new dependencies or configuration assets. The original 1.0.0 font payload and
 
 `Object.GetInstanceID()` is an error from Unity 6000.5 on. The shared material cache key uses `GetEntityId()` there and keeps `GetInstanceID()` on older versions, so one package version works on both. The Editor input-field controls set `textWrappingMode = NoWrap` instead of the removed `enableWordWrapping = false` (same behavior; the API exists on both versions).
 
+### 1.1.0 Web builds
+
+Web builds can't load texts and fonts synchronously, so the first scene would stay without them. `OneUp/Localization/Create Web Start Scene` creates `Assets/Scenes/WebStart.unity`, a scene that loads the `UI` texts and the `Fonts` of every language first and then opens the next scene of the build. Put it first in web builds only; [noname-oneup-build-pipeline](https://github.com/sajadimn/noname-oneup-build-pipeline) 1.5.0 does that by itself. More text tables are added in the scene's `WebStart` component.
+
+Something else that must be ready before the game, such as a cloud save, can make the scene wait, at most `maxWaitSeconds` (6):
+```c#
+[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+private static void WaitForMySave()
+{
+    WebStart.WaitFor(() => isLoaded);
+}
+```
+After the wait `WebStart.IsStarting` is false: ignore an answer that comes later.
+
+Android, iOS and the Editor behave as before: the code that changes how texts load is compiled only into web builds, and nothing is added to a project until you create the scene.
+
 ## Package validation and distribution
 
 Validation evidence and the review checklist are recorded in the GitHub pull request. Test code and agent instructions are kept outside this package.

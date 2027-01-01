@@ -12,7 +12,11 @@ public static class LocalizeSetting
     {
         if (LocalizationSettings.SelectedLocale == null)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            await Task.Yield();
+#else
             await Task.Delay(TimeSpan.FromSeconds(0.1f));
+#endif
             return await SetLocalizationSetting(languageCode);
         }
         
